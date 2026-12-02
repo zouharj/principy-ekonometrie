@@ -77,7 +77,6 @@
 :root[data-theme="dark"] .themebtn .sun { display: none; }
 :root[data-theme="dark"] .themebtn .moon { display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .themebtn .sun { display: none; } :root:not([data-theme="light"]) .themebtn .moon { display: block; } }
-
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-ui); font-size: 17px; line-height: 1.5; }
@@ -282,7 +281,6 @@ footer { margin-top: 18px; font-size: 13.5px; color: var(--ink-3); }
     const btn = document.getElementById("themeBtn");
     if (btn) btn.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; root.dataset.theme = t; try { localStorage.setItem("econviz-theme", t); } catch (e) {} });
   })();
-
   const $ = (id) => document.getElementById(id);
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -426,7 +424,7 @@ footer { margin-top: 18px; font-size: 13.5px; color: var(--ink-3); }
       seT: "Střední hodnota a směrodatná odchylka / chyba", thSim: "simulace", thPop: "populace", thOne: "tento výběr",
       notesH: "Čeho si všimnout", rH: "Totéž v R", copy: "Kopírovat", copied: "Zkopírováno", selected: "Označeno, stiskněte Ctrl+C",
       footer: "Interaktivní výukový materiál, Jan Zouhar, Katedra ekonometrie FIS VŠE v Praze. Populace je simulovaná.",
-      dec: ",", sep: " ",
+      dec: ".", sep: ",",
       sampleLbl: (n) => `jeden výběr, n = ${n}`, popLbl: "populace", meansLbl: "rozdělení výběrových průměrů (výběrové rozdělení x̄)", estLbl: "odhady", stdz: " (standardizováno)",
       jointHead: ["osa x: ", { b: "1" }, ",  osa y: ", { b: "0" }],
       status: (R) => `Počet výběrů: <b>R = ${R}</b>`, cmpStatus: "10 000 výběrů pro každé n",
@@ -833,6 +831,5 @@ summary(lm(wage ~ height, data = s1))  <span class="c"># column Std. Error = se,
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(redraw);
 })();
 </script>
-
 </body>
 </html>

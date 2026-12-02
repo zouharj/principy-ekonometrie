@@ -77,7 +77,6 @@
 :root[data-theme="dark"] .themebtn .sun { display: none; }
 :root[data-theme="dark"] .themebtn .moon { display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .themebtn .sun { display: none; } :root:not([data-theme="light"]) .themebtn .moon { display: block; } }
-
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -358,7 +357,6 @@ footer { margin-top: 18px; font-size: 13.5px; color: var(--ink-3); }
     const btn = document.getElementById("themeBtn");
     if (btn) btn.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; root.dataset.theme = t; try { localStorage.setItem("econviz-theme", t); } catch (e) {} });
   })();
-
   const $ = (id) => document.getElementById(id);
   const TL = "̃"; // kombinující vlnovka
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -436,7 +434,7 @@ footer { margin-top: 18px; font-size: 13.5px; color: var(--ink-3); }
         (d) => `<strong>Krok 3.</strong> Posun ve svislém směru odfiltroval vliv ${X2} i z ${Y}. Směrnice zůstala <strong>${fmt(d.f2.b)}</strong>, body jsou jen blíž přímce. Svislé vzdálenosti od přímky jsou rezidua vícenásobné regrese.`
       ],
       ovb: (d) => `Rozdíl vysvětluje vzorec pro vynechanou proměnnou ${OVB}, zde ${fmt(d.nv.b)} = ${fmt(d.mb[1])} + ${fmt(d.mb[2])} · ${fmt(d.d.b)}, kde ${DH} je směrnice regrese vysvětlující ${X2} pomocí ${X1}.`,
-      ax1: "x" + TL + "₁ (x₁ očištěné od x₂)", ay2: "y" + TL + " (y očištěné od x₂)", obs: "pozorování", dec: ","
+      ax1: "x" + TL + "₁ (x₁ očištěné od x₂)", ay2: "y" + TL + " (y očištěné od x₂)", obs: "pozorování", dec: "."
     }
   };
   let lang = "en";
@@ -700,6 +698,5 @@ footer { margin-top: 18px; font-size: 13.5px; color: var(--ink-3); }
   newDraws(); readRamp(); compute(); buildMain(); updateText(); drawMain(); drawAux();
 })();
 </script>
-
 </body>
 </html>

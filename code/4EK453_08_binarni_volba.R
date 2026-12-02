@@ -221,11 +221,21 @@ X10 <- X
 X10[, "vek"] <- X[, "vek"] / 10
 X10[, "I(vek^2)"] <- X[, "I(vek^2)"] / 100
 o_skal <- optim(start, minus_logL, X = X10, method = "BFGS")
-c(konvergence_puvodni = o_puvodni$convergence, logL_puvodni = -o_puvodni$value,
-  konvergence_skal = o_skal$convergence, logL_skal = -o_skal$value,
-  logL_glm = as.numeric(logLik(logit)))
-# odhad u sebedůvěry: optim bez škálování, se škálováním, glm()
-c(o_puvodni$par[2], o_skal$par[2], coef(logit)[["sebeduveraAno"]])
+# optim() samo neškáluje; měřítko parametrů lze zadat ručně (parscale)
+o_parscale <- optim(start, minus_logL, X = X, method = "BFGS",
+                    control = list(parscale = 1 / apply(abs(X), 2, max)))
+# analytický gradient místo numerického (diference s krokem 0.001)
+grad_minus_logL <- function(b, X) -as.vector(crossprod(X, yv - plogis(X %*% b)))
+o_gradient <- optim(start, minus_logL, grad_minus_logL, X = X, method = "BFGS")
+# numerický vs. analytický gradient v bodě, kde se optim() zastavilo
+num_grad <- sapply(seq_along(start), function(j) {
+  h <- replace(0 * start, j, 0.001)
+  (minus_logL(o_puvodni$par + h, X) - minus_logL(o_puvodni$par - h, X)) / 0.002
+})
+round(cbind(numericky = num_grad, analyticky = grad_minus_logL(o_puvodni$par, X)), 1)
+sapply(list(puvodni = o_puvodni, skal = o_skal, parscale = o_parscale, gradient = o_gradient),
+       function(o) c(konvergence = o$convergence, logL = -o$value, sebeduvera = o$par[2]))
+logLik(logit)
 # číslo podmíněnosti matice X (přednáška 6) před a po škálování
 c(puvodni = kappa(X, exact = TRUE), skal = kappa(X10, exact = TRUE))
 

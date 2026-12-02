@@ -77,7 +77,6 @@
 :root[data-theme="dark"] .themebtn .sun { display: none; }
 :root[data-theme="dark"] .themebtn .moon { display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .themebtn .sun { display: none; } :root:not([data-theme="light"]) .themebtn .moon { display: block; } }
-
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-ui); font-size: 17px; line-height: 1.5; }
@@ -225,7 +224,6 @@ footer { margin-top: 18px; font-size: 13.5px; color: var(--ink-3); }
     const btn = document.getElementById("themeBtn");
     if (btn) btn.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; root.dataset.theme = t; try { localStorage.setItem("econviz-theme", t); } catch (e) {} });
   })();
-
   const $ = (id) => document.getElementById(id);
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -304,7 +302,7 @@ footer { margin-top: 18px; font-size: 13.5px; color: var(--ink-3); }
         `Na tento obrázek navazuje důkaz Frischovy-Waughovy-Lovellovy věty: v něm je <span class="m"><b>M</b>₂${x1}</span> část ${x1} kolmá na ${x2} a jednoduchá regrese vysvětlující ${y} pomocí ní dá právě <span class="m">${hat("β")}₁</span>.`
       ].map(t => `<li>${t}</li>`).join(""),
       footer: "Interaktivní výukový materiál, Jan Zouhar, Katedra ekonometrie FIS VŠE v Praze. Čísla jsou ilustrativní.",
-      dec: ","
+      dec: "."
     }
   };
   let lang = "en";
@@ -440,7 +438,7 @@ footer { margin-top: 18px; font-size: 13.5px; color: var(--ink-3); }
     // y
     const t2 = ease(t(2));
     if (t2 > 0) { arrow([0, 0, 0], mul(D.Y, t2), C.y, { w: 3, op: dim }); label(D.Y, v("y"), C.y, "", t2 * dim); }
-    // ŷ + rozklad
+    // ŷ + rozklad
     const t3 = ease(t(3));
     if (t3 > 0) {
       const c1 = mul(X1, D.bh[0]), c2 = mul(X2, D.bh[1]);
@@ -461,7 +459,7 @@ footer { margin-top: 18px; font-size: 13.5px; color: var(--ink-3); }
       const mid = mul(add(D.YH, D.Y), 0.5), side = sub(mid, XB), lp = add(mid, mul(unit(side), 0.3));
       label(lp, `<span class="m">${hat("<b>u</b>")}</span>`, C.res, "", t4 * dim, 0);
     }
-    // krok 7: projekční matice P – výplň trojúhelníku 0, y, ŷ „stéká“ od y do roviny
+    // krok 7: projekční matice P – výplň trojúhelníku 0, y, ŷ „stéká“ od y do roviny
     const tP = t(6);
     if (tP > 0) {
       const cur = lerpV(D.Y, D.YH, ease(Math.min(1, tP * 1.25))), q = [[0, 0, 0], D.Y, cur].map(proj);
@@ -586,6 +584,5 @@ footer { margin-top: 18px; font-size: 13.5px; color: var(--ink-3); }
   compute(); B = VIEWS.def(); applyLang(); animateStep();
 })();
 </script>
-
 </body>
 </html>

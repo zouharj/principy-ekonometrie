@@ -77,7 +77,6 @@
 :root[data-theme="dark"] .themebtn .sun { display: none; }
 :root[data-theme="dark"] .themebtn .moon { display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .themebtn .sun { display: none; } :root:not([data-theme="light"]) .themebtn .moon { display: block; } }
-
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-ui); font-size: 17px; line-height: 1.5; }
@@ -240,7 +239,6 @@ footer { margin-top: 18px; font-size: 13.5px; color: var(--ink-3); }
     const btn = document.getElementById("themeBtn");
     if (btn) btn.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; root.dataset.theme = t; try { localStorage.setItem("econviz-theme", t); } catch (e) {} });
   })();
-
   const $ = (id) => document.getElementById(id);
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const LEVELS = [0.80, 0.90, 0.95, 0.99];
@@ -318,7 +316,7 @@ b  <- coef(m)["x"]
 se <- sqrt(vcov(m)["x", "x"])
 b + c(-1, 1) * qt(0.975, df = m$df.residual) * se`,
       footer: "Simulovaná data. Interaktivní výukový materiál, Jan Zouhar, Katedra ekonometrie FIS VŠE v Praze.",
-      dec: ",", sep: "; ", pct: (v) => v + "\u00a0%"
+      dec: ".", sep: ", ", pct: (v) => v + "\u00a0%"
     }
   };
 
@@ -328,7 +326,7 @@ b + c(-1, 1) * qt(0.975, df = m$df.residual) * se`,
   const L = () => T[lang];
   const num = (v, d = 2) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(d).replace(".", L().dec);
   const pctTxt = (v, d = 0) => L().pct(num(v * 100, d));
-  const intTxt = (n) => lang === "cs" ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const intTxt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   function applyLang() {
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i]").forEach(e => { const v = L()[e.dataset.i]; if (typeof v === "string") e.innerHTML = v; });
@@ -470,6 +468,5 @@ b + c(-1, 1) * qt(0.975, df = m$df.residual) * se`,
   reveal();
 })();
 </script>
-
 </body>
 </html>
