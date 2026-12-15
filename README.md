@@ -12,7 +12,7 @@ Tady najdete vždy **aktuální verze** prezentací, R skriptů, dat a dalších
 | [`code/`](code) | R skripty k přednáškám: reprodukují všechna čísla, tabulky a grafy z prezentací |
 | [`data/`](data) | data k přednáškám a cvičením (CSV) |
 | [`cviceni/`](cviceni) | sbírka příkladů ke cvičení |
-| [`zkouska/`](zkouska) | otázky a příklady k ústní zkoušce |
+| [`zkouska/`](zkouska) | otázky a příklady k ústní zkoušce; `4EK453_zkouska_standard.pdf` navíc se souhrny „Standard“ k teoretickým otázkám (pracovní verze, generováno AI, viz poznámka v PDF) |
 | [`prubezny_test/`](prubezny_test) | informace k průběžnému testu a ukázkový test s řešením |
 | [`semestralni_prace/`](semestralni_prace) | pokyny k semestrální práci (PDF i zdrojový kód v LaTeXu) |
 | [`matematicke_pozadi/`](matematicke_pozadi) | *Matematické pozadí*: náměty k dobrovolným konzultacím |
